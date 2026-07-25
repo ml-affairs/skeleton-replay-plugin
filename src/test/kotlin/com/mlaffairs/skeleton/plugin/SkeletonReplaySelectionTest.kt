@@ -18,6 +18,8 @@ class SkeletonReplaySelectionTest {
               "event_index": 2,
               "event_order": 7,
               "event_type": "return",
+              "selection_kind": "event",
+              "view_mode": "detail",
               "call_id": 3,
               "endpoint": {
                 "module": "checkout",
@@ -48,11 +50,56 @@ class SkeletonReplaySelectionTest {
         assertEquals(2, payload.event_index)
         assertEquals(7, payload.event_order)
         assertEquals("return", payload.event_type)
+        assertEquals("event", payload.selection_kind)
+        assertEquals("detail", payload.view_mode)
         assertEquals(3L, payload.call_id)
         assertEquals("/project/checkout.py", payload.focusedEndpoint?.file)
         assertEquals(24, payload.focusedEndpoint?.line)
         assertEquals("checkout.CheckoutService.reserve", payload.focusedEndpoint?.qualified_name)
         assertEquals("instance_method", payload.focusedEndpoint?.callable_kind)
+        assertEquals("orders.main", payload.caller?.qualified_name)
+    }
+
+    @Test
+    fun decodesAggregateArchitectureViewSelectionPayload() {
+        val payload = SkeletonReplaySelectionDecoder().decode(
+            """
+            {
+              "schema_version": 1,
+              "event_index": 0,
+              "event_order": 14,
+              "event_type": "aggregate",
+              "selection_kind": "architecture_edge",
+              "view_mode": "actor",
+              "endpoint": {
+                "module": "checkout",
+                "function": "reserve",
+                "qualified_name": "checkout.CheckoutService.reserve",
+                "file": "/project/checkout.py",
+                "line": 24,
+                "node_id": "function:checkout.CheckoutService.reserve",
+                "class_name": "CheckoutService",
+                "endpoint_type": "function",
+                "callable_kind": "instance_method"
+              },
+              "caller": {
+                "module": "orders",
+                "function": "main",
+                "qualified_name": "orders.main",
+                "file": "/project/orders.py",
+                "line": 12,
+                "node_id": "function:orders.main",
+                "class_name": null,
+                "endpoint_type": "function"
+              }
+            }
+            """.trimIndent(),
+        )
+
+        assertEquals("aggregate", payload.event_type)
+        assertEquals("architecture_edge", payload.selection_kind)
+        assertEquals("actor", payload.view_mode)
+        assertEquals("checkout.CheckoutService.reserve", payload.focusedEndpoint?.qualified_name)
         assertEquals("orders.main", payload.caller?.qualified_name)
     }
 

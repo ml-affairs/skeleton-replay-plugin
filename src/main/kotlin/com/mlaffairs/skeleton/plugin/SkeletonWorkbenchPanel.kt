@@ -312,10 +312,17 @@ class SkeletonWorkbenchPanel(private val project: Project) {
             </table>
             <h3>Files</h3>
             <table>$rows</table>
+            <h3>Why these files exist</h3>
+            <table>${artifactGuideRows()}</table>
             """.trimIndent(),
             rawBody = true,
         )
     }
+
+    private fun artifactGuideRows(): String =
+        SkeletonArtifactGuide.items.joinToString("") { item ->
+            "<tr><th>${escapeHtml(item.label)}</th><td>${escapeHtml(item.purpose)}</td></tr>"
+        }
 
     private fun markdownHtml(title: String, markdown: String): String {
         val body = markdown.lines().joinToString("\n") { line ->

@@ -10,6 +10,8 @@ data class SkeletonReplaySelectionPayload(
     val event_index: Int,
     val event_order: Long,
     val event_type: String,
+    val selection_kind: String? = null,
+    val view_mode: String? = null,
     val call_id: Long? = null,
     @SerialName("endpoint")
     val focusedEndpoint: SkeletonReplayEndpoint? = null,
