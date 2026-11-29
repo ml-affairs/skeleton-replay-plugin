@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">Skeleton Replay</title>
+<desc id="desc">From a Python run to an IDE architecture replay. The Python engine captures evidence. The plugin presents it inside the IDE.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101c33"/><stop offset="1" stop-color="#1d3650"/></linearGradient></defs>
+<rect width="1200" height="630" rx="24" fill="url(#bg)"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<path d="M64 72h48" stroke="#5eead4" stroke-width="5"/>
+<text x="64" y="140" font-size="48" font-weight="700" fill="#f8fafc">Skeleton Replay</text>
+<text x="64" y="190" font-size="25" fill="#b9cce0">From a Python run to an IDE architecture replay</text>
+<rect x="64" y="262" width="332" height="208" rx="16" fill="#11243b" stroke="#48718b"/>
+<text x="90" y="310" font-size="19" fill="#5eead4">RUN</text>
+<text x="90" y="366" font-size="29" font-weight="700" fill="#f8fafc">Python engine</text>
+<text x="90" y="414" font-size="21" fill="#b9cce0">Trace the observed run</text>
+<path d="M405 366h22m-8-8 8 8-8 8" fill="none" stroke="#5eead4" stroke-width="3"/>
+<rect x="434" y="262" width="332" height="208" rx="16" fill="#11243b" stroke="#48718b"/>
+<text x="460" y="310" font-size="19" fill="#5eead4">CONNECT</text>
+<text x="460" y="366" font-size="29" font-weight="700" fill="#f8fafc">session.json</text>
+<text x="460" y="414" font-size="21" fill="#b9cce0">Locate run artifacts</text>
+<path d="M775 366h22m-8-8 8 8-8 8" fill="none" stroke="#5eead4" stroke-width="3"/>
+<rect x="804" y="262" width="332" height="208" rx="16" fill="#11243b" stroke="#48718b"/>
+<text x="830" y="310" font-size="19" fill="#5eead4">EXPLORE</text>
+<text x="830" y="366" font-size="29" font-weight="700" fill="#f8fafc">PyCharm</text>
+<text x="830" y="414" font-size="21" fill="#b9cce0">Replay and follow source</text>
+<text x="64" y="553" font-size="21" fill="#b9cce0">The Python engine captures evidence. The plugin presents it inside the IDE.</text>
+</g></svg>

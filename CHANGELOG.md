@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added Marketplace installation steps, interpreter checks, engine-contract
+  artwork, and a troubleshooting path from CLI artifacts to the IDE workbench.
+
 ## 0.1.12
 
 - Rebuilt local trial distribution for Skeleton reports with right-click
